@@ -1,0 +1,130 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Palette de marque — reprise du logo Psycho-Assess */
+  --color-orange: var(--orange);
+  --color-orange-deep: var(--orange-deep);
+  --color-orange-soft: var(--orange-soft);
+  --color-teal: var(--teal);
+  --color-teal-soft: var(--teal-soft);
+  --color-teal-deep: var(--teal-deep);
+  --color-paper: var(--paper);
+  --color-shell: var(--shell);
+  --color-ink: var(--ink);
+  --color-line: var(--line);
+
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-fraunces);
+  --font-mono: var(--font-plex-mono);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+  color-scheme: light;
+
+  /*
+   * Couleurs échantillonnées sur le logo :
+   * orange du bloc plein, turquoise du mot « Consulting »,
+   * plus les deux tons transparents nés de leur superposition.
+   */
+  --orange: #ee5a24; /* accent de marque — aplats et grands titres */
+  --orange-deep: #c4420f; /* variante accessible : texte blanc AA (4.98:1) */
+  --orange-soft: #f7a96b; /* recouvrement clair du logo */
+  --teal: #3fb8b4; /* turquoise de marque — graphiques, filets */
+  --teal-soft: #a9e0de;
+  --teal-deep: #0f3b3a; /* sections foncées — blanc AA (12:1) */
+
+  --paper: #ffffff; /* fond par défaut */
+  --shell: #faf7f4; /* surfaces secondaires, à peine teintées */
+  --ink: #16211f; /* texte sur fond clair */
+  --line: #e8e2dc; /* filets et bordures */
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--orange-deep);
+  --primary-foreground: #ffffff;
+  --secondary: var(--shell);
+  --secondary-foreground: var(--ink);
+  --muted: var(--shell);
+  --muted-foreground: #5b6663; /* 5.9:1 sur blanc */
+  --accent: var(--teal-deep);
+  --accent-foreground: #ffffff;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--orange-deep);
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: 'ss01', 'cv01';
+  }
+  ::selection {
+    background: var(--orange-soft);
+    color: var(--ink);
+  }
+  /* Focus visible cohérent sur tout le site (accessibilité clavier) */
+  :focus-visible {
+    outline: 2px solid var(--orange-deep);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  /* Le focus par défaut de l'orange est illisible sur les sections foncées */
+  .on-dark :focus-visible {
+    outline-color: var(--teal-soft);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
